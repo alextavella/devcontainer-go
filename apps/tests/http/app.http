@@ -1,0 +1,16 @@
+@base_url = http://localhost:8080
+
+### Get all todos
+GET {{base_url}}/api/todos
+ 
+### Get a todo by id
+GET {{base_url}}/api/todos/1
+
+### Create a new todo
+POST {{base_url}}/api/todos
+Content-Type: application/json
+
+{
+  "title": "Teste",
+  "description": "Teste"
+}

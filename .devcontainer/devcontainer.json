@@ -1,0 +1,29 @@
+{
+  "name": "Go API DevContainer",
+  "dockerComposeFile": "../docker-compose.yaml",
+  "service": "app",
+  "workspaceFolder": "/workspace",
+  "shutdownAction": "stopCompose",
+  "postCreateCommand": "cd apps/go-app && go mod download",
+  "postStartCommand": "bash -c 'cd /workspace/apps/go-app && go build -o app . 2>&1 && nohup ./app > /tmp/go-app.log 2>&1 & echo $! > /tmp/go-app.pid && echo Server started with PID $(cat /tmp/go-app.pid)'",
+  "customizations": {
+    "vscode": {
+      "extensions": ["golang.go", "ms-vscode.vscode-json"],
+      "settings": {
+        "go.useLanguageServer": true,
+        "go.gopath": "/workspace"
+      }
+    }
+  },
+  "forwardPorts": [8080, 5432],
+  "portsAttributes": {
+    "8080": {
+      "label": "Go API",
+      "onAutoForward": "notify"
+    },
+    "5432": {
+      "label": "PostgreSQL",
+      "onAutoForward": "silent"
+    }
+  }
+}
